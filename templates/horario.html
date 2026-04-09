@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario - Generador Automático</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Horario Generado</h1>
+            <p>Tu horario semanal optimizado</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/upload">Subir CSV</a></li>
+                <li><a href="/horario">Ver Horario</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <div class="horario-container">
+                {% if horario %}
+                    <div class="horario-content">
+                        {{ horario }}
+                    </div>
+                    <div class="botones-accion">
+                        <a href="/descargar_horario" class="btn btn-info" download>⬇️ Descargar HTML</a>
+                        <button class="btn btn-warning" onclick="window.print()">🖨️ Imprimir</button>
+                        <a href="/upload" class="btn btn-primary">📤 Generar Nuevo</a>
+                    </div>
+                {% else %}
+                    <div class="info-message">
+                        <p>❌ No hay horario generado aún.</p>
+                        <p><a href="/upload">Sube un CSV para generar un horario</a></p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <section class="historial">
+                <h2>📋 Historial de Horarios</h2>
+                <div id="historial-list"></div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Cargar historial
+        fetch('/api/historial')
+            .then(response => response.json())
+            .then(data => {
+                const historialList = document.getElementById('historial-list');
+                if (data.historial && data.historial.length > 0) {
+                    let html = '<table class="ejemplo-tabla"><thead><tr><th>Fecha</th><th>Archivo</th></tr></thead><tbody>';
+                    data.historial.forEach(item => {
+                        const fecha = new Date(item.fecha).toLocaleString('es-ES');
+                        const archivo = item.archivo || 'Sin nombre';
+                        html += `<tr><td>${fecha}</td><td>${archivo}</td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                    historialList.innerHTML = html;
+                } else {
+                    historialList.innerHTML = '<p>No hay historial disponible</p>';
+                }
+            });
+    </script>
+</body>
+</html>

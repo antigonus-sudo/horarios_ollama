@@ -1,0 +1,14 @@
+[
+    {
+        "tipo": "horario",
+        "contenido": "Aquí te presento un horario semanal optimizado para los cursos:\n\nLunes:\n8:00 AM - 9:30 AM: Matemáticas (Dr. García), A101\n9:45 AM - 10:15 AM: Pausa\n10:15 AM - 12:00 PM: Inglés (Miss Brown), E102\n12:15 PM - 1:45 PM: Química (Dr. Smith), C303\n\nMartes:\n8:00 AM - 9:30 AM: Física (Dra. López), B202\n9:45 AM - 10:15 AM: Pausa\n10:15 AM - 11:45 AM: Programación (Ing. Torres), L501\n12:00 PM - 1:30 PM: Biología (Dra. Ramos), F203\n\nMiércoles:\n8:00 AM - 9:30 AM: Matemáticas (Dr. García), A101\n9:45 AM - 10:15 AM: Pausa\n10:15 AM - 11:15 AM: Historia (Prof. Pérez), D404\n11:30 AM - 1:00 PM: Inglés (Miss Brown), E102\n\nJueves:\n8:00 AM - 9:45 AM: Biología (Dra. Ramos), F203\n10:00 AM - 10:30 AM: Pausa\n10:30 AM - 12:00 PM: Arte (Prof. Silva), G105\n12:15 PM - 1:45 PM: Programación (Ing. Torres), L501\n\nViernes:\n8:00 AM - 9:30 AM: Química (Dr. Smith), C303\n9:45 AM - 10:15 AM: Pausa\n10:15 AM - 11:15 AM: Historia (Prof. Pérez), D404\n11:30 AM - 1:00 PM: Arte (Prof. Silva), G105\n\nEste horario evita solapamientos de aulas y profesores, y tiene pausas de 15 minutos entre clases para que los estudiantes puedan descansar y prepararse para la próxima clase.",
+        "fecha": "2026-04-07T20:21:27.279306",
+        "archivo": "estu.csv"
+    },
+    {
+        "tipo": "horario",
+        "contenido": "Aquí te dejo el horario semanal optimizado:\n\n**Lunes**\n\n* 8:00-10:00 AM: Matemáticas (Dr. García), A101\n* 10:15-11:15 AM: Inglés (Dra. Miller), F606\n* 11:30 AM-12:30 PM: Geografía (Prof. Ruiz), I909\n\n**Martes**\n\n* 8:00-9:30 AM: Programación (Ing. Torres), L501\n* 9:45-11:15 AM: Biología (Dr. Thompson), G707\n* 11:30-12:15 PM: Física (Dra. López), B202\n\n**Miércoles**\n\n* 8:00-10:00 AM: Inglés (Dra. Miller), F606\n* 10:15-11:45 AM: Matemáticas (Dr. García), A101\n* 12:00-1:30 PM: Educación Física (Coach Díaz), J010\n\n**Jueves**\n\n* 8:00-9:00 AM: Arte (Prof. Silva), H808\n* 9:15-11:45 AM: Programación (Ing. Torres), L501\n* 12:00-1:30 PM: Física (Dra. López), B202\n\n**Viernes**\n\n* 8:00-9:00 AM: Química (Dr. Martínez), C303\n* 9:15-10:15 AM: Historia (Dra. Sánchez), D404\n* 10:30-12:00 PM: Biología (Dr. Thompson), G707\n* 12:15-1:45 PM: Arte (Prof. Silva), H808\n\nEste horario tiene en cuenta las siguientes consideraciones:\n\n* No hay solapamientos de aulas y profesores.\n* Hay pausas de 15 minutos entre clases para que los estudiantes puedan cambiar de clase y aula.\n* Los cursos se distribuyen de manera equitativa entre los días de la semana, sin dejar de tener en cuenta las necesidades especiales de cada curso (como el caso de Educación Física que requiere un horario más amplio).\n\nEspero que este horario te sea útil.",
+        "fecha": "2026-04-07T21:01:26.741215",
+        "archivo": "estudiantes_horarios.csv"
+    }
+]

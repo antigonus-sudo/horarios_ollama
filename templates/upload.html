@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir CSV - Generador de Horarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📤 Subir Archivo CSV</h1>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/upload">Subir CSV</a></li>
+                <li><a href="/horario">Ver Horario</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section class="upload-section">
+                <h2>Selecciona tu archivo CSV</h2>
+                <form id="form-upload" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="archivo">Archivo CSV:</label>
+                        <input type="file" id="archivo" name="archivo" accept=".csv" required>
+                        <small>Solo se permiten archivos .csv</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🚀 Generar Horario</button>
+                </form>
+                
+                <div id="loading" style="display:none;" class="loading">
+                    <p>⏳ Generando horario con IA... por favor espera</p>
+                </div>
+                
+                <div id="resultado" style="display:none;">
+                    <h3>✅ Horario Generado Exitosamente</h3>
+                    <div id="horario-resultado" class="horario-content"></div>
+                    <div class="botones-resultado">
+                        <a href="/horario" class="btn btn-info">📋 Ver Horario Completo</a>
+                        <a href="/descargar_horario" class="btn btn-success" download>⬇️ Descargar HTML</a>
+                    </div>
+                </div>
+                
+                <div id="error" style="display:none;" class="error-message">
+                    <p id="error-texto"></p>
+                </div>
+            </section>
+            
+            <section class="formato-info">
+                <h2>📋 Formato Requerido</h2>
+                <p>Tu CSV debe contener estas columnas básicas:</p>
+                <code>Curso, Profesor, Aula, Duracion, Dias</code>
+                <p>También puedes incluir estas columnas opcionales:</p>
+                <code>Alumno, Grupo</code>
+                <p><strong>Ejemplo:</strong></p>
+                <pre>Alumno,Curso,Profesor,Aula,Duracion,Dias,Grupo
+                        María,Matemáticas,Dr. García,A101,2,Lunes; Miércoles,Grupo A
+                        ,Historia,Dra. Sánchez,D404,1,Miércoles; Viernes,Grupo B
+                        José,Física,Dra. López,B202,1.5,Martes; Jueves,Grupo A</pre>
+                <a href="/static/plantilla.csv" class="btn btn-secondary">⬇️ Descargar Plantilla</a>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        document.getElementById('form-upload').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const archivo = document.getElementById('archivo').files[0];
+            if (!archivo) {
+                mostrarError('Por favor selecciona un archivo');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('archivo', archivo);
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultado').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarResultado(data.horario);
+                } else {
+                    mostrarError(data.message);
+                }
+            } catch (err) {
+                mostrarError('Error en la solicitud: ' + err.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+        
+        function mostrarResultado(horario) {
+            document.getElementById('horario-resultado').innerText = horario;
+            document.getElementById('resultado').style.display = 'block';
+            document.getElementById('error').style.display = 'none';
+        }
+        
+        function mostrarError(mensaje) {
+            document.getElementById('error-texto').innerText = mensaje;
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('resultado').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Horarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Generador de Horarios Automático</h1>
+            <p>Sube un CSV y genera horarios optimizados con IA</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/upload">Subir CSV</a></li>
+                <li><a href="/horario">Ver Horario</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section class="welcome">
+                <h2>¿Cómo funciona?</h2>
+                <ol>
+                    <li><strong>Descarga el template CSV</strong> con estructura requerida</li>
+                    <li><strong>Completa tu información</strong> (Cursos, Profesores, Aulas, etc.)</li>
+                    <li><strong>Sube el archivo</strong> en "Subir CSV"</li>
+                    <li><strong>IA genera automáticamente</strong> el horario semanal optimizado</li>
+                    <li><strong>Descarga o imprime</strong> el horario en HTML</li>
+                </ol>
+            </section>
+            
+            <section class="plantilla">
+                <h2>Formato de CSV Requerido</h2>
+                <p>El archivo debe contener estas columnas básicas:</p>
+                <code>Curso, Profesor, Aula, Duracion, Dias</code>
+                <p>Opcionalmente puedes incluir:</p>
+                <code>Alumno, Grupo</code>
+                <p>Ejemplos:</p>
+                <table class="ejemplo-tabla">
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>Curso</th>
+                            <th>Profesor</th>
+                            <th>Aula</th>
+                            <th>Duracion</th>
+                            <th>Dias</th>
+                            <th>Grupo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>María</td>
+                            <td>Matemáticas</td>
+                            <td>Dr. García</td>
+                            <td>A101</td>
+                            <td>2</td>
+                            <td>Lunes; Miércoles</td>
+                            <td>Grupo A</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Física</td>
+                            <td>Dra. López</td>
+                            <td>B202</td>
+                            <td>1.5</td>
+                            <td>Martes; Jueves</td>
+                            <td>Grupo B</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a href="/static/plantilla.csv" class="btn btn-secondary" download>⬇️ Descargar Plantilla CSV</a>
+            </section>
+            
+            <section class="acciones">
+                <h2>Comenzar</h2>
+                <a href="/upload" class="btn btn-primary">📤 Subir mi CSV</a>
+            </section>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
